@@ -1,33 +1,27 @@
-from PyQt5 import QtWidgets, uic
-import sys
+from pathlib import Path
 
-class MainWindow(QtWidgets.QMainWindow):
+from PyQt5 import QtWidgets, uic
+
+from ui.backend.change_medication import ChangeMedicationWindow
+
+UI_FILE = Path(__file__).resolve().parent.parent / "frontend" / "mainwindow.ui"
+
+
+class MainWindow(QtWidgets.QWidget):
     def __init__(self):
         super(MainWindow, self).__init__()
-        uic.loadUi("ui/mainwindow.ui", self)
+        uic.loadUi(str(UI_FILE), self)
+        self.setWindowTitle("Pill Buddy")
+        self.medication_window = None
 
-        # Find the widgets using their object names and connect them
-        self.viewReportsButton = self.findChild(QtWidgets.QPushButton, 'viewReportsButton')
-        self.viewReportsButton.clicked.connect(self.view_reports)
+        self.buttonChangeMedication.clicked.connect(self.change_medication)
 
-        self.enterDataButton = self.findChild(QtWidgets.QPushButton, 'enterDataButton')
-        self.enterDataButton.clicked.connect(self.enter_data)
+        # The log screen hasn't been built yet
+        self.buttonCheckLogs.setEnabled(False)
+        self.buttonCheckLogs.setToolTip("Not available yet")
 
-        # Repeat for other functionalities
-
-    def view_reports(self):
-        # Code to handle viewing reports
-        print("View Reports clicked")
-
-    def enter_data(self):
-        # Code to handle data entry
-        print("Enter Data clicked")
-
-    # Implement other methods for additional buttons
-
-# Below would typically be in your main.py
-if __name__ == "__main__":
-    app = QtWidgets.QApplication(sys.argv)
-    mainWindow = MainWindow()
-    mainWindow.show()
-    sys.exit(app.exec_())
+    def change_medication(self):
+        if self.medication_window is None:
+            self.medication_window = ChangeMedicationWindow()
+        self.medication_window.show()
+        self.medication_window.raise_()

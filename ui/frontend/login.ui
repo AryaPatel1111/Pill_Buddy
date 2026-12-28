@@ -16,10 +16,10 @@
   <widget class="QLabel" name="errorMessageLabel">
    <property name="geometry">
     <rect>
-     <x>150</x>
-     <y>230</y>
-     <width>47</width>
-     <height>14</height>
+     <x>80</x>
+     <y>200</y>
+     <width>240</width>
+     <height>60</height>
     </rect>
    </property>
    <property name="styleSheet">
@@ -34,8 +34,8 @@
     <rect>
      <x>130</x>
      <y>60</y>
-     <width>121</width>
-     <height>151</height>
+     <width>160</width>
+     <height>110</height>
     </rect>
    </property>
    <layout class="QFormLayout" name="formLayout">

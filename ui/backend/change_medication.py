@@ -1,12 +1,17 @@
 import sys
 import csv
+from pathlib import Path
 from PyQt5 import QtWidgets, uic
 from PyQt5.QtWidgets import QMessageBox
+
+BACKEND_DIR = Path(__file__).resolve().parent
+UI_FILE = BACKEND_DIR.parent / "frontend" / "medicine.ui"
+CSV_FILE = BACKEND_DIR / "medications.csv"
 
 class ChangeMedicationWindow(QtWidgets.QWidget):
     def __init__(self):
         super(ChangeMedicationWindow, self).__init__()
-        uic.loadUi("../frontend/medicine.ui", self)  # Load the .ui file
+        uic.loadUi(str(UI_FILE), self)  # Load the .ui file
 
         # Connect buttons to their respective methods
         self.buttonEditMedication.clicked.connect(self.edit_selected_medication)
@@ -19,11 +24,12 @@ class ChangeMedicationWindow(QtWidgets.QWidget):
 
         # Initialize the medication list table
         self.tableWidgetMedicationList.setRowCount(0)
+        self.tableWidgetMedicationList.horizontalHeader().setSectionResizeMode(QtWidgets.QHeaderView.Stretch)
         self.load_data()  # Load data from CSV on startup
 
     def load_data(self):
         try:
-            with open('medications.csv', mode='r', newline='') as file:
+            with open(CSV_FILE, mode='r', newline='') as file:
                 reader = csv.reader(file)
                 next(reader, None)  # Skip the header
                 for row in reader:
@@ -39,7 +45,7 @@ class ChangeMedicationWindow(QtWidgets.QWidget):
         self.tableWidgetMedicationList.setItem(row_position, 2, QtWidgets.QTableWidgetItem(str(slot_number)))
 
     def save_changes(self):
-        with open('medications.csv', mode='w', newline='') as file:
+        with open(CSV_FILE, mode='w', newline='') as file:
             writer = csv.writer(file)
             writer.writerow(['Medication Name', 'Timings', 'Slot Number'])
             for row in range(self.tableWidgetMedicationList.rowCount()):
